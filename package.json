@@ -1,0 +1,25 @@
+{
+  "name": "yaseen-barbershop-final",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Yaseen Barbershop website + full admin dashboard, Express, Supabase, Vercel-ready",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "hash-admin": "node scripts/hash-admin.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.57.4",
+    "bcryptjs": "^3.0.2",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0",
+    "jose": "^6.1.0",
+    "multer": "^2.0.2",
+    "dotenv": "^17.2.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
