@@ -1,103 +1,931 @@
 <!doctype html>
+
 <html lang="ar" dir="rtl">
+
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0a0a0a"><title>إدارة YASEEN</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/admin/admin.css">
+  <meta charset="utf-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <meta
+    name="theme-color"
+    content="#0a0a0a"
+  >
+
+  <meta
+    name="robots"
+    content="noindex, nofollow, noarchive"
+  >
+
+  <title>إدارة YASEEN</title>
+
+  <link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+  >
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="stylesheet"
+    href="/admin/admin.css"
+  >
 </head>
+
+
 <body>
-<section id="loginScreen" class="login-screen">
-  <form id="loginForm" class="login-card">
-    <img src="/assets/yaseen-logo.jpg" alt="Yaseen">
-    <span>YASEEN BARBERSHOP</span>
-    <h1>لوحة الإدارة</h1>
-    <input id="loginEmail" type="email" required placeholder="البريد الإلكتروني">
-    <input id="loginPassword" type="password" required placeholder="كلمة المرور">
-    <button>دخول</button><p id="loginMsg"></p>
-  </form>
-</section>
 
-<div id="adminApp" class="admin-app hidden">
-  <aside class="sidebar">
-    <div class="admin-brand"><img src="/assets/yaseen-logo.jpg"><div><b>YASEEN</b><small>ADMIN PANEL</small></div></div>
-    <nav>
-      <button class="active" data-page="dashboard">⌂ <span>الرئيسية</span></button>
-      <button data-page="bookings">◷ <span>الحجوزات</span></button>
-      <button data-page="services">✂ <span>الخدمات والأسعار</span></button>
-      <button data-page="days">▦ <span>أيام وساعات العمل</span></button>
-      <button data-page="gallery">▣ <span>معرض الصور</span></button>
-      <button data-page="settings">⚙ <span>بيانات الموقع</span></button>
-    </nav>
-    <button id="logoutBtn" class="logout">تسجيل الخروج</button>
-  </aside>
+  <!-- ==================================================
+       LOGIN
+  =================================================== -->
 
-  <main class="admin-main">
-    <header><button id="sidebarToggle">☰</button><div><h1 id="pageTitle">الرئيسية</h1><p>إدارة موقع ياسين للحلاقة</p></div><a href="/" target="_blank">فتح الموقع ↗</a></header>
-    <div id="toast" class="toast"></div>
+  <section
+    id="loginScreen"
+    class="login-screen"
+    aria-labelledby="loginTitle"
+  >
 
-    <section id="page-dashboard" class="page active">
-      <div class="stats">
-        <article><span>حجوزات اليوم</span><strong id="statToday">0</strong></article>
-        <article><span>المؤكدة اليوم</span><strong id="statConfirmed">0</strong></article>
-        <article><span>كل الحجوزات</span><strong id="statTotal">0</strong></article>
-        <article><span>الخدمات الفعالة</span><strong id="statServices">0</strong></article>
+    <form
+      id="loginForm"
+      class="login-card"
+      autocomplete="on"
+    >
+
+      <img
+        src="/assets/yaseen-logo.jpg"
+        alt="شعار Yaseen Barbershop"
+        width="120"
+        height="120"
+      >
+
+      <span>
+        YASEEN BARBERSHOP
+      </span>
+
+      <h1 id="loginTitle">
+        لوحة الإدارة
+      </h1>
+
+
+      <label for="loginEmail">
+        البريد الإلكتروني
+      </label>
+
+      <input
+        id="loginEmail"
+        name="email"
+        type="email"
+        inputmode="email"
+        autocomplete="username"
+        maxlength="120"
+        spellcheck="false"
+        required
+        placeholder="البريد الإلكتروني"
+      >
+
+
+      <label for="loginPassword">
+        كلمة المرور
+      </label>
+
+      <input
+        id="loginPassword"
+        name="password"
+        type="password"
+        autocomplete="current-password"
+        maxlength="200"
+        required
+        placeholder="كلمة المرور"
+      >
+
+
+      <button
+        type="submit"
+      >
+        دخول
+      </button>
+
+
+      <p
+        id="loginMsg"
+        role="alert"
+        aria-live="polite"
+      ></p>
+
+    </form>
+
+  </section>
+
+
+
+  <!-- ==================================================
+       ADMIN APPLICATION
+  =================================================== -->
+
+  <div
+    id="adminApp"
+    class="admin-app hidden"
+  >
+
+
+    <!-- ================================================
+         SIDEBAR
+    ================================================= -->
+
+    <aside
+      class="sidebar"
+      aria-label="القائمة الرئيسية"
+    >
+
+      <div class="admin-brand">
+
+        <img
+          src="/assets/yaseen-logo.jpg"
+          alt="شعار Yaseen Barbershop"
+          width="60"
+          height="60"
+        >
+
+        <div>
+          <b>
+            YASEEN
+          </b>
+
+          <small>
+            ADMIN PANEL
+          </small>
+        </div>
+
       </div>
-      <div class="panel"><h2>لوحة التحكم</h2><p>من القائمة يمكنك إدارة الحجوزات، الأسعار، الخدمات، أيام العمل، الصور وجميع بيانات الموقع.</p></div>
-    </section>
 
-    <section id="page-bookings" class="page">
-      <div class="toolbar"><input id="bookingFilterDate" type="date"><select id="bookingFilterStatus"><option value="">كل الحالات</option><option value="confirmed">مؤكد</option><option value="completed">مكتمل</option><option value="cancelled">ملغى</option><option value="no_show">لم يحضر</option></select><button id="refreshBookings">تحديث</button><button id="openAddBooking" class="gold">+ موعد يدوي</button></div>
-      <div class="panel table-panel"><table><thead><tr><th>التاريخ</th><th>الوقت</th><th>العميل</th><th>الهاتف</th><th>الخدمة</th><th>الحالة</th><th>الإجراء</th></tr></thead><tbody id="bookingsBody"></tbody></table></div>
-    </section>
 
-    <section id="page-services" class="page">
-      <div class="toolbar"><button id="addServiceBtn" class="gold">+ إضافة خدمة جديدة</button></div>
-      <div id="servicesAdmin" class="cards-list"></div>
-    </section>
+      <nav>
 
-    <section id="page-days" class="page"><div id="daysAdmin" class="days-grid"></div></section>
+        <button
+          type="button"
+          class="active"
+          data-page="dashboard"
+        >
+          ⌂
+          <span>
+            الرئيسية
+          </span>
+        </button>
 
-    <section id="page-gallery" class="page">
-      <div class="panel">
-        <h2>إضافة صورة</h2>
-        <form id="galleryUploadForm" class="inline-form">
-          <input id="galleryFile" type="file" accept="image/jpeg,image/png,image/webp">
-          <select id="galleryCategory"><option value="adult">رجالي</option><option value="kids">أطفال</option><option value="shop">المحل</option></select>
-          <input id="galleryTitleAr" placeholder="العنوان بالعربي">
-          <input id="galleryTitleHe" placeholder="العنوان بالعبرية">
-          <button class="gold">رفع وإضافة</button>
+
+        <button
+          type="button"
+          data-page="bookings"
+        >
+          ◷
+          <span>
+            الحجوزات
+          </span>
+        </button>
+
+
+        <button
+          type="button"
+          data-page="services"
+        >
+          ✂
+          <span>
+            الخدمات والأسعار
+          </span>
+        </button>
+
+
+        <button
+          type="button"
+          data-page="days"
+        >
+          ▦
+          <span>
+            أيام وساعات العمل
+          </span>
+        </button>
+
+
+        <button
+          type="button"
+          data-page="gallery"
+        >
+          ▣
+          <span>
+            معرض الصور
+          </span>
+        </button>
+
+
+        <button
+          type="button"
+          data-page="settings"
+        >
+          ⚙
+          <span>
+            بيانات الموقع
+          </span>
+        </button>
+
+      </nav>
+
+
+      <button
+        id="logoutBtn"
+        class="logout"
+        type="button"
+      >
+        تسجيل الخروج
+      </button>
+
+    </aside>
+
+
+
+    <!-- ================================================
+         MAIN
+    ================================================= -->
+
+    <main class="admin-main">
+
+
+      <!-- HEADER -->
+
+      <header>
+
+        <button
+          id="sidebarToggle"
+          type="button"
+          aria-label="فتح القائمة"
+        >
+          ☰
+        </button>
+
+
+        <div>
+
+          <h1 id="pageTitle">
+            الرئيسية
+          </h1>
+
+          <p>
+            إدارة موقع ياسين للحلاقة
+          </p>
+
+        </div>
+
+
+        <a
+          href="/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          فتح الموقع ↗
+        </a>
+
+      </header>
+
+
+
+      <!-- TOAST -->
+
+      <div
+        id="toast"
+        class="toast"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      ></div>
+
+
+
+      <!-- ==============================================
+           DASHBOARD
+      =============================================== -->
+
+      <section
+        id="page-dashboard"
+        class="page active"
+      >
+
+        <div class="stats">
+
+          <article>
+
+            <span>
+              حجوزات اليوم
+            </span>
+
+            <strong id="statToday">
+              0
+            </strong>
+
+          </article>
+
+
+          <article>
+
+            <span>
+              المؤكدة اليوم
+            </span>
+
+            <strong id="statConfirmed">
+              0
+            </strong>
+
+          </article>
+
+
+          <article>
+
+            <span>
+              كل الحجوزات
+            </span>
+
+            <strong id="statTotal">
+              0
+            </strong>
+
+          </article>
+
+
+          <article>
+
+            <span>
+              الخدمات الفعالة
+            </span>
+
+            <strong id="statServices">
+              0
+            </strong>
+
+          </article>
+
+        </div>
+
+
+        <div class="panel">
+
+          <h2>
+            لوحة التحكم
+          </h2>
+
+          <p>
+            من القائمة يمكنك إدارة الحجوزات،
+            الأسعار، الخدمات، أيام العمل،
+            الصور وجميع بيانات الموقع.
+          </p>
+
+        </div>
+
+      </section>
+
+
+
+      <!-- ==============================================
+           BOOKINGS
+      =============================================== -->
+
+      <section
+        id="page-bookings"
+        class="page"
+      >
+
+        <div class="toolbar">
+
+          <input
+            id="bookingFilterDate"
+            type="date"
+            aria-label="تصفية حسب التاريخ"
+          >
+
+
+          <select
+            id="bookingFilterStatus"
+            aria-label="تصفية حسب حالة الحجز"
+          >
+
+            <option value="">
+              كل الحالات
+            </option>
+
+            <option value="confirmed">
+              مؤكد
+            </option>
+
+            <option value="completed">
+              مكتمل
+            </option>
+
+            <option value="cancelled">
+              ملغى
+            </option>
+
+            <option value="no_show">
+              لم يحضر
+            </option>
+
+          </select>
+
+
+          <button
+            id="refreshBookings"
+            type="button"
+          >
+            تحديث
+          </button>
+
+
+          <button
+            id="openAddBooking"
+            class="gold"
+            type="button"
+          >
+            + موعد يدوي
+          </button>
+
+        </div>
+
+
+        <div class="panel table-panel">
+
+          <table>
+
+            <thead>
+
+              <tr>
+                <th>التاريخ</th>
+                <th>الوقت</th>
+                <th>العميل</th>
+                <th>الهاتف</th>
+                <th>الخدمة</th>
+                <th>الحالة</th>
+                <th>الإجراء</th>
+              </tr>
+
+            </thead>
+
+
+            <tbody id="bookingsBody">
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </section>
+
+
+
+      <!-- ==============================================
+           SERVICES
+      =============================================== -->
+
+      <section
+        id="page-services"
+        class="page"
+      >
+
+        <div class="toolbar">
+
+          <button
+            id="addServiceBtn"
+            class="gold"
+            type="button"
+          >
+            + إضافة خدمة جديدة
+          </button>
+
+        </div>
+
+
+        <div
+          id="servicesAdmin"
+          class="cards-list"
+        ></div>
+
+      </section>
+
+
+
+      <!-- ==============================================
+           WORKING DAYS
+      =============================================== -->
+
+      <section
+        id="page-days"
+        class="page"
+      >
+
+        <div
+          id="daysAdmin"
+          class="days-grid"
+        ></div>
+
+      </section>
+
+
+
+      <!-- ==============================================
+           GALLERY
+      =============================================== -->
+
+      <section
+        id="page-gallery"
+        class="page"
+      >
+
+        <div class="panel">
+
+          <h2>
+            إضافة صورة
+          </h2>
+
+
+          <!-- Upload -->
+
+          <form
+            id="galleryUploadForm"
+            class="inline-form"
+          >
+
+            <input
+              id="galleryFile"
+              name="image"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              required
+            >
+
+
+            <select
+              id="galleryCategory"
+              aria-label="تصنيف الصورة"
+            >
+
+              <option value="adult">
+                رجالي
+              </option>
+
+              <option value="kids">
+                أطفال
+              </option>
+
+              <option value="shop">
+                المحل
+              </option>
+
+            </select>
+
+
+            <input
+              id="galleryTitleAr"
+              type="text"
+              maxlength="100"
+              autocomplete="off"
+              placeholder="العنوان بالعربي"
+            >
+
+
+            <input
+              id="galleryTitleHe"
+              type="text"
+              maxlength="100"
+              autocomplete="off"
+              placeholder="العنوان بالعبرية"
+            >
+
+
+            <button
+              type="submit"
+              class="gold"
+            >
+              رفع وإضافة
+            </button>
+
+          </form>
+
+
+          <small>
+            الأنواع المدعومة:
+            JPG، PNG، WebP.
+            الحد الأقصى 5MB.
+          </small>
+
+
+          <!-- URL -->
+
+          <form
+            id="galleryUrlForm"
+            class="inline-form"
+          >
+
+            <input
+              id="galleryUrl"
+              type="url"
+              inputmode="url"
+              maxlength="1000"
+              autocomplete="off"
+              placeholder="https://... رابط الصورة"
+            >
+
+
+            <button
+              type="submit"
+            >
+              إضافة الرابط
+            </button>
+
+          </form>
+
+        </div>
+
+
+        <div
+          id="galleryAdmin"
+          class="admin-gallery"
+        ></div>
+
+      </section>
+
+
+
+      <!-- ==============================================
+           SETTINGS
+      =============================================== -->
+
+      <section
+        id="page-settings"
+        class="page"
+      >
+
+        <form
+          id="settingsForm"
+          class="panel settings-form"
+          autocomplete="off"
+        >
+
+          <h2>
+            بيانات الموقع
+          </h2>
+
+
+          <label>
+
+            اسم المحل عربي
+
+            <input
+              name="shop_name_ar"
+              type="text"
+              maxlength="300"
+            >
+
+          </label>
+
+
+          <label>
+
+            اسم المحل عبري
+
+            <input
+              name="shop_name_he"
+              type="text"
+              maxlength="300"
+            >
+
+          </label>
+
+
+          <label>
+
+            وصف عربي
+
+            <input
+              name="tagline_ar"
+              type="text"
+              maxlength="300"
+            >
+
+          </label>
+
+
+          <label>
+
+            وصف عبري
+
+            <input
+              name="tagline_he"
+              type="text"
+              maxlength="300"
+            >
+
+          </label>
+
+
+          <label>
+
+            النص الرئيسي عربي
+
+            <input
+              name="hero_text_ar"
+              type="text"
+              maxlength="300"
+            >
+
+          </label>
+
+
+          <label>
+
+            النص الرئيسي عبري
+
+            <input
+              name="hero_text_he"
+              type="text"
+              maxlength="300"
+            >
+
+          </label>
+
+
+          <label>
+
+            رقم WhatsApp بدون +
+
+            <input
+              name="whatsapp_number"
+              type="tel"
+              inputmode="numeric"
+              maxlength="15"
+              pattern="[0-9]{8,15}"
+              placeholder="972535245543"
+            >
+
+          </label>
+
+
+          <label>
+
+            طريقة عرض الهاتف
+
+            <input
+              name="phone_display"
+              type="text"
+              maxlength="300"
+            >
+
+          </label>
+
+
+          <label>
+
+            العنوان عربي
+
+            <input
+              name="location_ar"
+              type="text"
+              maxlength="300"
+            >
+
+          </label>
+
+
+          <label>
+
+            العنوان عبري
+
+            <input
+              name="location_he"
+              type="text"
+              maxlength="300"
+            >
+
+          </label>
+
+
+          <label>
+
+            بحث Google Maps
+
+            <input
+              name="maps_query"
+              type="text"
+              maxlength="300"
+              autocomplete="off"
+            >
+
+          </label>
+
+
+          <label>
+
+            Instagram URL
+
+            <input
+              name="instagram_url"
+              type="url"
+              inputmode="url"
+              maxlength="1000"
+              autocomplete="off"
+              placeholder="https://www.instagram.com/..."
+            >
+
+          </label>
+
+
+          <button
+            type="submit"
+            class="gold"
+          >
+            حفظ جميع البيانات
+          </button>
+
         </form>
-        <small>يمكن أيضًا إضافة رابط صورة بدل الرفع.</small>
-        <form id="galleryUrlForm" class="inline-form">
-          <input id="galleryUrl" placeholder="https://... رابط الصورة">
-          <button>إضافة الرابط</button>
-        </form>
+
+      </section>
+
+    </main>
+
+  </div>
+
+
+
+  <!-- ==================================================
+       MODAL
+  =================================================== -->
+
+  <dialog
+    id="modal"
+    aria-labelledby="modalTitle"
+  >
+
+    <form id="modalForm">
+
+      <button
+        id="modalClose"
+        class="modal-x"
+        type="button"
+        aria-label="إغلاق"
+      >
+        ×
+      </button>
+
+
+      <h2 id="modalTitle">
+      </h2>
+
+
+      <div id="modalFields">
       </div>
-      <div id="galleryAdmin" class="admin-gallery"></div>
-    </section>
 
-    <section id="page-settings" class="page">
-      <form id="settingsForm" class="panel settings-form">
-        <h2>بيانات الموقع</h2>
-        <label>اسم المحل عربي<input name="shop_name_ar"></label>
-        <label>اسم المحل عبري<input name="shop_name_he"></label>
-        <label>وصف عربي<input name="tagline_ar"></label>
-        <label>وصف عبري<input name="tagline_he"></label>
-        <label>النص الرئيسي عربي<input name="hero_text_ar"></label>
-        <label>النص الرئيسي عبري<input name="hero_text_he"></label>
-        <label>رقم WhatsApp بدون +<input name="whatsapp_number"></label>
-        <label>طريقة عرض الهاتف<input name="phone_display"></label>
-        <label>العنوان عربي<input name="location_ar"></label>
-        <label>العنوان عبري<input name="location_he"></label>
-        <label>بحث Google Maps<input name="maps_query"></label>
-        <label>Instagram URL<input name="instagram_url"></label>
-        <button class="gold">حفظ جميع البيانات</button>
-      </form>
-    </section>
-  </main>
-</div>
 
-<dialog id="modal"><form method="dialog" id="modalForm"><button class="modal-x" value="cancel">×</button><h2 id="modalTitle"></h2><div id="modalFields"></div><div class="modal-actions"><button value="cancel">إلغاء</button><button id="modalSave" value="default" class="gold">حفظ</button></div></form></dialog>
-<script src="/admin/admin.js"></script>
-</body></html>
+      <div class="modal-actions">
+
+        <button
+          id="modalCancel"
+          type="button"
+        >
+          إلغاء
+        </button>
+
+
+        <button
+          id="modalSave"
+          type="submit"
+          class="gold"
+        >
+          حفظ
+        </button>
+
+      </div>
+
+    </form>
+
+  </dialog>
+
+
+
+  <!-- ==================================================
+       JAVASCRIPT
+  =================================================== -->
+
+  <script
+    src="/admin/admin.js"
+    defer
+  ></script>
+
+</body>
+
+</html>

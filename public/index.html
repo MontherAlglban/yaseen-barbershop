@@ -1,119 +1,913 @@
 <!doctype html>
+
 <html lang="ar" dir="rtl">
+
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#090909">
-  <meta name="description" content="ياسين للحلاقة الرجالية - عرعرة النقب">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <meta
+    name="theme-color"
+    content="#090909"
+  >
+
+  <meta
+    name="description"
+    content="ياسين للحلاقة الرجالية - عرعرة النقب"
+  >
+
+  <meta
+    name="format-detection"
+    content="telephone=no"
+  >
+
   <title>YASEEN BARBERSHOP</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css">
+
+
+  <!-- Google Fonts -->
+
+  <link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+  >
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Heebo:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+
+  <!-- Main CSS -->
+
+  <link
+    rel="stylesheet"
+    href="/style.css"
+  >
 </head>
+
+
 <body>
-<header class="topbar">
-  <div class="nav-shell">
-    <a class="social-icon" id="instagramTop" href="#" target="_blank" aria-label="Instagram">◎</a>
-    <div class="lang-switch">
-      <button data-lang="ar" class="active">عربي</button>
-      <button data-lang="he">עברית</button>
+
+
+  <!-- ==================================================
+       HEADER
+  =================================================== -->
+
+  <header class="topbar">
+
+    <div class="nav-shell">
+
+
+      <!-- Instagram -->
+
+      <a
+        class="social-icon"
+        id="instagramTop"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Instagram"
+      >
+        ◎
+      </a>
+
+
+      <!-- Language -->
+
+      <div
+        class="lang-switch"
+        role="group"
+        aria-label="اختيار اللغة"
+      >
+
+        <button
+          type="button"
+          data-lang="ar"
+          class="active"
+        >
+          عربي
+        </button>
+
+        <button
+          type="button"
+          data-lang="he"
+        >
+          עברית
+        </button>
+
+      </div>
+
+
+      <!-- Logo -->
+
+      <a
+        href="#home"
+        class="logo"
+        aria-label="Yaseen Barbershop"
+      >
+
+        <img
+          src="/assets/yaseen-logo.jpg"
+          alt="Yaseen Barbershop"
+          width="100"
+          height="100"
+        >
+
+      </a>
+
+
+      <!-- Navigation -->
+
+      <nav
+        id="nav"
+        aria-label="القائمة الرئيسية"
+      >
+
+        <a
+          href="#home"
+          data-ar="الرئيسية"
+          data-he="ראשי"
+        >
+          الرئيسية
+        </a>
+
+        <a
+          href="#services"
+          data-ar="الخدمات"
+          data-he="שירותים"
+        >
+          الخدمات
+        </a>
+
+        <a
+          href="#gallery"
+          data-ar="معرض الصور"
+          data-he="גלריה"
+        >
+          معرض الصور
+        </a>
+
+        <a
+          href="#contact"
+          data-ar="اتصل بنا"
+          data-he="צור קשר"
+        >
+          اتصل بنا
+        </a>
+
+      </nav>
+
+
+      <!-- Mobile Menu -->
+
+      <button
+        id="menuButton"
+        class="menu-button"
+        type="button"
+        aria-label="فتح القائمة"
+        aria-controls="nav"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+
     </div>
 
-    <a href="#home" class="logo"><img src="/assets/yaseen-logo.jpg" alt="Yaseen Barbershop"></a>
+  </header>
 
-    <nav id="nav">
-      <a href="#home" data-ar="الرئيسية" data-he="ראשי">الرئيسية</a>
-      <a href="#services" data-ar="الخدمات" data-he="שירותים">الخدمات</a>
-      <a href="#gallery" data-ar="معرض الصور" data-he="גלריה">معرض الصور</a>
-      <a href="#contact" data-ar="اتصل بنا" data-he="צור קשר">اتصل بنا</a>
-    </nav>
-    <button id="menuButton" class="menu-button" aria-label="القائمة">☰</button>
-  </div>
-</header>
 
-<main>
-<section id="home" class="hero">
-  <div class="hero-shade"></div>
-  <div class="hero-grid">
-    <div class="hero-copy reveal">
-      <h1><span id="shopName">ياسين</span><strong>YASEEN</strong></h1>
-      <h2 id="tagline" data-ar="للحلاقة الرجالية" data-he="מספרת גברים">للحلاقة الرجالية</h2>
-      <p id="heroText">ستايلك يبدأ من هنا</p>
-      <a class="outline-btn" href="#booking"><span>◉</span><b data-ar="احجز الآن عبر الموقع" data-he="קבע תור באתר">احجز الآن عبر الموقع</b></a>
-    </div>
-    <div class="hero-logo-panel reveal">
-      <img src="/assets/yaseen-logo.jpg" alt="Yaseen logo">
-    </div>
-  </div>
-  <div class="dots"><i></i><i class="active"></i><i></i></div>
-</section>
 
-<section id="services" class="section texture">
-  <div class="title reveal"><h2 data-ar="خدماتنا" data-he="השירותים שלנו">خدماتنا</h2><span data-ar="השירותים שלנו" data-he="השירותים שלנו">השירותים שלנו</span></div>
-  <div id="servicesGrid" class="service-grid"></div>
-</section>
+  <!-- ==================================================
+       MAIN
+  =================================================== -->
 
-<section id="gallery" class="section dark">
-  <div class="title reveal"><h2 data-ar="معرض الصور" data-he="גלריית תמונות">معرض الصور</h2><span data-ar="גלריית תמונות" data-he="גלריית תמונות">גלריית תמונות</span></div>
-  <div class="gallery-filters">
-    <button class="active" data-gallery="all" data-ar="الكل" data-he="הכל">الكل</button>
-    <button data-gallery="adult" data-ar="رجالي" data-he="גברים">رجالي</button>
-    <button data-gallery="kids" data-ar="أطفال" data-he="ילדים">أطفال</button>
-    <button data-gallery="shop" data-ar="المحل" data-he="המספרה">المحل</button>
-  </div>
-  <div id="galleryGrid" class="gallery-grid"></div>
-</section>
+  <main>
 
-<section class="section why texture">
-  <div class="title"><h2 data-ar="لماذا تختارنا؟" data-he="למה לבחור בנו?">لماذا تختارنا؟</h2><span data-ar="למה לבחור בנו?" data-he="למה לבחור בנו?">למה לבחור בנו?</span></div>
-  <div class="why-grid">
-    <article><b>◇</b><h3 data-ar="جودة عالية" data-he="איכות גבוהה">جودة عالية</h3><p data-ar="اهتمام بأدق التفاصيل" data-he="תשומת לב לכל פרט">اهتمام بأدق التفاصيل</p></article>
-    <article><b>✂</b><h3 data-ar="خبرة واحتراف" data-he="ניסיון ומקצועיות">خبرة واحتراف</h3><p data-ar="قصات عصرية واحترافية" data-he="תספורות מודרניות ומקצועיות">قصات عصرية واحترافية</p></article>
-    <article><b>◷</b><h3 data-ar="مواعيد دقيقة" data-he="זמנים מדויקים">مواعيد دقيقة</h3><p data-ar="احجز وقتك مسبقًا" data-he="קבע מראש">احجز وقتك مسبقًا</p></article>
-    <article><b>★</b><h3 data-ar="رضا العملاء" data-he="שביעות רצון">رضا العملاء</h3><p data-ar="خدمة تليق بك" data-he="שירות שמגיע לך">خدمة تليق بك</p></article>
-    <article><b>♢</b><h3 data-ar="أدوات معقمة" data-he="כלים מחוטאים">أدوات معقمة</h3><p data-ar="نظافة واهتمام" data-he="ניקיון והיגיינה">نظافة واهتمام</p></article>
-  </div>
-</section>
 
-<section id="booking" class="booking-area">
-  <div class="booking-columns">
-    <aside class="info-box">
-      <h3 data-ar="معلومات" data-he="מידע">معلومات</h3>
-      <div class="info-row"><span>⌖</span><div><b data-ar="عرعرة النقب" data-he="ערערה בנגב">عرعرة النقب</b><small id="locationText">بجانب مشاوي أبو معروف</small></div></div>
-      <div class="info-row"><span>◷</span><div><b data-ar="ساعات العمل" data-he="שעות פעילות">ساعات العمل</b><small id="hoursSummary">10:00 - 17:00</small></div></div>
-      <a id="whatsappInfo" class="whatsapp-line" target="_blank"><span>◉</span><b id="phoneDisplay">+972 53-524-5543</b></a>
-    </aside>
+    <!-- ==================================================
+         HERO
+    =================================================== -->
 
-    <section class="booking-card">
-      <h2 data-ar="احجز موعدك الآن" data-he="קבע את התור שלך עכשיו">احجز موعدك الآن</h2>
-      <span data-ar="اختر الخدمة والتاريخ ثم الوقت المتاح" data-he="בחר שירות, תאריך ושעה פנויה">اختر الخدمة والتاريخ ثم الوقت المتاح</span>
-      <form id="bookingForm">
-        <input id="customerName" required data-placeholder-ar="الاسم" data-placeholder-he="שם" placeholder="الاسم">
-        <input id="customerPhone" type="tel" required data-placeholder-ar="رقم الهاتف" data-placeholder-he="טלפון" placeholder="رقم الهاتف">
-        <select id="bookingService" required><option value="">اختر الخدمة</option></select>
-        <input id="bookingDate" type="date" required>
-        <select id="bookingTime" required disabled><option value="">اختر التاريخ أولًا</option></select>
-        <button class="gold-button" type="submit" data-ar="تأكيد الحجز" data-he="אישור התור">تأكيد الحجز</button>
-        <div id="bookingMessage" class="form-message"></div>
-      </form>
+    <section
+      id="home"
+      class="hero"
+    >
+
+      <div
+        class="hero-shade"
+        aria-hidden="true"
+      ></div>
+
+
+      <div class="hero-grid">
+
+        <div class="hero-copy reveal">
+
+          <h1>
+
+            <span id="shopName">
+              ياسين
+            </span>
+
+            <strong>
+              YASEEN
+            </strong>
+
+          </h1>
+
+
+          <h2
+            id="tagline"
+            data-ar="للحلاقة الرجالية"
+            data-he="מספרת גברים"
+          >
+            للحلاقة الرجالية
+          </h2>
+
+
+          <p id="heroText">
+            ستايلك يبدأ من هنا
+          </p>
+
+
+          <a
+            class="outline-btn"
+            href="#booking"
+          >
+
+            <span aria-hidden="true">
+              ◉
+            </span>
+
+            <b
+              data-ar="احجز الآن عبر الموقع"
+              data-he="קבע תור באתר"
+            >
+              احجز الآن عبر الموقع
+            </b>
+
+          </a>
+
+        </div>
+
+
+        <div class="hero-logo-panel reveal">
+
+          <img
+            src="/assets/yaseen-logo.jpg"
+            alt="شعار Yaseen Barbershop"
+            width="420"
+            height="420"
+          >
+
+        </div>
+
+      </div>
+
+
+      <div
+        class="dots"
+        aria-hidden="true"
+      >
+
+        <i></i>
+        <i class="active"></i>
+        <i></i>
+
+      </div>
+
     </section>
 
-    <section id="contact" class="map-box">
-      <h3 data-ar="موقعنا" data-he="המיקום שלנו">موقعنا</h3>
-      <iframe id="mapFrame" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-      <a id="mapsLink" target="_blank" class="map-open" data-ar="افتح الموقع في Google Maps" data-he="פתח ב-Google Maps">افتح الموقع في Google Maps</a>
+
+
+    <!-- ==================================================
+         SERVICES
+    =================================================== -->
+
+    <section
+      id="services"
+      class="section texture"
+    >
+
+      <div class="title reveal">
+
+        <h2
+          data-ar="خدماتنا"
+          data-he="השירותים שלנו"
+        >
+          خدماتنا
+        </h2>
+
+        <span
+          data-ar="השירותים שלנו"
+          data-he="השירותים שלנו"
+        >
+          השירותים שלנו
+        </span>
+
+      </div>
+
+
+      <div
+        id="servicesGrid"
+        class="service-grid"
+        aria-live="polite"
+      ></div>
+
     </section>
-  </div>
-</section>
-</main>
 
-<footer>
-  <img src="/assets/yaseen-logo.jpg" alt="">
-  <p>© <span id="year"></span> YASEEN BARBERSHOP</p>
-  <div><a id="footerInstagram" href="#" target="_blank">◎</a><a id="footerWhatsapp" href="#" target="_blank">◉</a></div>
-</footer>
 
-<script src="/app.js"></script>
+
+    <!-- ==================================================
+         GALLERY
+    =================================================== -->
+
+    <section
+      id="gallery"
+      class="section dark"
+    >
+
+      <div class="title reveal">
+
+        <h2
+          data-ar="معرض الصور"
+          data-he="גלריית תמונות"
+        >
+          معرض الصور
+        </h2>
+
+        <span
+          data-ar="גלריית תמונות"
+          data-he="גלריית תמונות"
+        >
+          גלריית תמונות
+        </span>
+
+      </div>
+
+
+      <div
+        class="gallery-filters"
+        role="group"
+        aria-label="تصنيف الصور"
+      >
+
+        <button
+          type="button"
+          class="active"
+          data-gallery="all"
+          data-ar="الكل"
+          data-he="הכל"
+        >
+          الكل
+        </button>
+
+
+        <button
+          type="button"
+          data-gallery="adult"
+          data-ar="رجالي"
+          data-he="גברים"
+        >
+          رجالي
+        </button>
+
+
+        <button
+          type="button"
+          data-gallery="kids"
+          data-ar="أطفال"
+          data-he="ילדים"
+        >
+          أطفال
+        </button>
+
+
+        <button
+          type="button"
+          data-gallery="shop"
+          data-ar="المحل"
+          data-he="המספרה"
+        >
+          المحل
+        </button>
+
+      </div>
+
+
+      <div
+        id="galleryGrid"
+        class="gallery-grid"
+        aria-live="polite"
+      ></div>
+
+    </section>
+
+
+
+    <!-- ==================================================
+         WHY US
+    =================================================== -->
+
+    <section
+      class="section why texture"
+    >
+
+      <div class="title">
+
+        <h2
+          data-ar="لماذا تختارنا؟"
+          data-he="למה לבחור בנו?"
+        >
+          لماذا تختارنا؟
+        </h2>
+
+        <span
+          data-ar="למה לבחור בנו?"
+          data-he="למה לבחור בנו?"
+        >
+          למה לבחור בנו?
+        </span>
+
+      </div>
+
+
+      <div class="why-grid">
+
+        <article>
+
+          <b aria-hidden="true">
+            ◇
+          </b>
+
+          <h3
+            data-ar="جودة عالية"
+            data-he="איכות גבוהה"
+          >
+            جودة عالية
+          </h3>
+
+          <p
+            data-ar="اهتمام بأدق التفاصيل"
+            data-he="תשומת לב לכל פרט"
+          >
+            اهتمام بأدق التفاصيل
+          </p>
+
+        </article>
+
+
+        <article>
+
+          <b aria-hidden="true">
+            ✂
+          </b>
+
+          <h3
+            data-ar="خبرة واحتراف"
+            data-he="ניסיון ומקצועיות"
+          >
+            خبرة واحتراف
+          </h3>
+
+          <p
+            data-ar="قصات عصرية واحترافية"
+            data-he="תספורות מודרניות ומקצועיות"
+          >
+            قصات عصرية واحترافية
+          </p>
+
+        </article>
+
+
+        <article>
+
+          <b aria-hidden="true">
+            ◷
+          </b>
+
+          <h3
+            data-ar="مواعيد دقيقة"
+            data-he="זמנים מדויקים"
+          >
+            مواعيد دقيقة
+          </h3>
+
+          <p
+            data-ar="احجز وقتك مسبقًا"
+            data-he="קבע מראש"
+          >
+            احجز وقتك مسبقًا
+          </p>
+
+        </article>
+
+
+        <article>
+
+          <b aria-hidden="true">
+            ★
+          </b>
+
+          <h3
+            data-ar="رضا العملاء"
+            data-he="שביעות רצון"
+          >
+            رضا العملاء
+          </h3>
+
+          <p
+            data-ar="خدمة تليق بك"
+            data-he="שירות שמגיע לך"
+          >
+            خدمة تليق بك
+          </p>
+
+        </article>
+
+
+        <article>
+
+          <b aria-hidden="true">
+            ♢
+          </b>
+
+          <h3
+            data-ar="أدوات معقمة"
+            data-he="כלים מחוטאים"
+          >
+            أدوات معقمة
+          </h3>
+
+          <p
+            data-ar="نظافة واهتمام"
+            data-he="ניקיון והיגיינה"
+          >
+            نظافة واهتمام
+          </p>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- ==================================================
+         BOOKING
+    =================================================== -->
+
+    <section
+      id="booking"
+      class="booking-area"
+    >
+
+      <div class="booking-columns">
+
+
+        <!-- ==============================================
+             INFO
+        =============================================== -->
+
+        <aside class="info-box">
+
+          <h3
+            data-ar="معلومات"
+            data-he="מידע"
+          >
+            معلومات
+          </h3>
+
+
+          <div class="info-row">
+
+            <span aria-hidden="true">
+              ⌖
+            </span>
+
+            <div>
+
+              <b
+                data-ar="عرعرة النقب"
+                data-he="ערערה בנגב"
+              >
+                عرعرة النقب
+              </b>
+
+              <small id="locationText">
+                بجانب مشاوي أبو معروف
+              </small>
+
+            </div>
+
+          </div>
+
+
+          <div class="info-row">
+
+            <span aria-hidden="true">
+              ◷
+            </span>
+
+            <div>
+
+              <b
+                data-ar="ساعات العمل"
+                data-he="שעות פעילות"
+              >
+                ساعات العمل
+              </b>
+
+              <small id="hoursSummary">
+                10:00 - 17:00
+              </small>
+
+            </div>
+
+          </div>
+
+
+          <a
+            id="whatsappInfo"
+            class="whatsapp-line"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+
+            <span aria-hidden="true">
+              ◉
+            </span>
+
+            <b id="phoneDisplay">
+              +972 53-524-5543
+            </b>
+
+          </a>
+
+        </aside>
+
+
+
+        <!-- ==============================================
+             BOOKING FORM
+        =============================================== -->
+
+        <section
+          class="booking-card"
+          aria-labelledby="bookingTitle"
+        >
+
+          <h2
+            id="bookingTitle"
+            data-ar="احجز موعدك الآن"
+            data-he="קבע את התור שלך עכשיו"
+          >
+            احجز موعدك الآن
+          </h2>
+
+
+          <span
+            data-ar="اختر الخدمة والتاريخ ثم الوقت المتاح"
+            data-he="בחר שירות, תאריך ושעה פנויה"
+          >
+            اختر الخدمة والتاريخ ثم الوقت المتاح
+          </span>
+
+
+          <form
+            id="bookingForm"
+            autocomplete="on"
+          >
+
+
+            <!-- Customer Name -->
+
+            <input
+              id="customerName"
+              name="customer_name"
+              type="text"
+              maxlength="80"
+              minlength="2"
+              autocomplete="name"
+              required
+              data-placeholder-ar="الاسم"
+              data-placeholder-he="שם"
+              placeholder="الاسم"
+            >
+
+
+            <!-- Phone -->
+
+            <input
+              id="customerPhone"
+              name="customer_phone"
+              type="tel"
+              inputmode="tel"
+              autocomplete="tel"
+              maxlength="20"
+              required
+              data-placeholder-ar="رقم الهاتف"
+              data-placeholder-he="טלפון"
+              placeholder="رقم الهاتف"
+            >
+
+
+            <!-- Service -->
+
+            <select
+              id="bookingService"
+              name="service_id"
+              required
+              aria-label="الخدمة"
+            >
+
+              <option value="">
+                اختر الخدمة
+              </option>
+
+            </select>
+
+
+            <!-- Date -->
+
+            <input
+              id="bookingDate"
+              name="booking_date"
+              type="date"
+              required
+              aria-label="تاريخ الحجز"
+            >
+
+
+            <!-- Time -->
+
+            <select
+              id="bookingTime"
+              name="booking_time"
+              required
+              disabled
+              aria-label="وقت الحجز"
+            >
+
+              <option value="">
+                اختر التاريخ أولًا
+              </option>
+
+            </select>
+
+
+            <!--
+              Cloudflare Turnstile will be added here
+              after creating the real Site Key.
+
+              Do not enable TURNSTILE_REQUIRED=true
+              on Vercel until this is configured.
+            -->
+
+
+            <!-- Submit -->
+
+            <button
+              class="gold-button"
+              type="submit"
+              data-ar="تأكيد الحجز"
+              data-he="אישור התור"
+            >
+              تأكيد الحجز
+            </button>
+
+
+            <!-- Message -->
+
+            <div
+              id="bookingMessage"
+              class="form-message"
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+            ></div>
+
+          </form>
+
+        </section>
+
+
+
+        <!-- ==============================================
+             GOOGLE MAP
+        =============================================== -->
+
+        <section
+          id="contact"
+          class="map-box"
+        >
+
+          <h3
+            data-ar="موقعنا"
+            data-he="המיקום שלנו"
+          >
+            موقعنا
+          </h3>
+
+
+          <iframe
+            id="mapFrame"
+            title="موقع Yaseen Barbershop على Google Maps"
+            loading="lazy"
+            referrerpolicy="no-referrer"
+            allowfullscreen
+          ></iframe>
+
+
+          <a
+            id="mapsLink"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="map-open"
+            data-ar="افتح الموقع في Google Maps"
+            data-he="פתח ב-Google Maps"
+          >
+            افتح الموقع في Google Maps
+          </a>
+
+        </section>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+
+  <!-- ==================================================
+       FOOTER
+  =================================================== -->
+
+  <footer>
+
+    <img
+      src="/assets/yaseen-logo.jpg"
+      alt="شعار Yaseen Barbershop"
+      width="100"
+      height="100"
+      loading="lazy"
+    >
+
+
+    <p>
+      ©
+      <span id="year"></span>
+      YASEEN BARBERSHOP
+    </p>
+
+
+    <div>
+
+      <a
+        id="footerInstagram"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Instagram"
+      >
+        ◎
+      </a>
+
+
+      <a
+        id="footerWhatsapp"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="WhatsApp"
+      >
+        ◉
+      </a>
+
+    </div>
+
+  </footer>
+
+
+
+  <!-- ==================================================
+       JAVASCRIPT
+  =================================================== -->
+
+  <script
+    src="/app.js"
+    defer
+  ></script>
+
 </body>
+
 </html>
